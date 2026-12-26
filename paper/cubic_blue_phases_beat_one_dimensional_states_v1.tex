@@ -1,0 +1,412 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,bm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Cubic Blue Phases Beat Every One-Dimensional Pattern in Strongly Chiral Liquid Crystals at Certain Temperatures},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\sing}{sing}
+\DeclareMathOperator{\dist}{dist}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bv}[1]{\mathbf{#1}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\n}{\mathbf{n}}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\Dten}{\mathbf{D}}
+\newcommand{\Vvec}{\mathbf{V}}
+\newcommand{\Bvec}{\mathbf{B}}
+\newcommand{\ehat}{\hat{\mathbf{e}}}
+\newcommand{\nuvec}{\boldsymbol{\nu}}
+\newcommand{\Szero}{\mathcal{S}_0^3}
+
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Cubic blue phases against one-dimensional states]{Cubic Blue Phases Beat Every One-Dimensional Pattern in Strongly Chiral Liquid Crystals at Certain Temperatures}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76A15; Secondary 49S05, 82D30, 35Q82}
+\keywords{blue phases, cholesteric liquid crystals, Landau--de Gennes energy, chirality, helicity decomposition, lower bounds, cubic space groups}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25667705}{December 26, 2026, 21:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/DCWFH.CJHKV}{mathpreprints.org/DCWFH.CJHKV}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+When a strongly chiral liquid crystal is cooled from the isotropic liquid, its molecules can order in a one-dimensional helix, the cholesteric state, or in a three-dimensional cubic crystal of orientations, a blue phase. In the Landau--de Gennes theory the two have been compared since the 1980s by computing with finitely many Fourier modes, or numerically. We prove such a comparison without any truncation of the one-dimensional states. For all elastic constants for which the gradient energy is coercive, we give explicit open regions of chirality and temperature in which a cubic blue phase has strictly lower energy than the isotropic liquid and than every one-dimensional periodic state, whatever its period, its Fourier harmonics and its biaxiality. We do this for two cubic structures: $O^8$ (space group $I4_132$), the symmetry of blue phase~I, and $O^5$ (space group $I432$). Above a chirality threshold, which is explicit and depends on the elastic constants, the regions contain explicit intervals of the reduced temperature that are the same for all elastic constants. We add two bounds to the known decomposition of the gradient energy into helicity modes. One is a sharp inequality for the cubic term of the energy, which limits how much this term can lower the energy of a one-dimensional state. The other is a lower bound for the energy of all periodic states in three dimensions, and it also gives a temperature above which the isotropic liquid is the only minimizer. We do not decide which three-dimensional structure has the least energy.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DCWFH.CJHKV}{mathpreprints.org/DCWFH.CJHKV} and \href{https://github.com/david44hello/paper_cubic_blue_phases/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 21:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25667705}{doi:10.5281/zenodo.25667705} (latest \href{https://doi.org/10.5281/zenodo.25667704}{25667704}) \textperiodcentered{} \href{https://github.com/david44hello/paper_cubic_blue_phases/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The question}
+
+The molecules of a cholesteric liquid crystal align locally, and the direction in which they align turns along one axis like a helix. When a strongly chiral material is cooled from the isotropic liquid, this helix is often not the first ordered state. A blue phase comes first: the orientation of the molecules forms a cubic crystal in three dimensions, with a period of the order of the wavelength of light \cite{WrightMermin1989,deGennesProst1993}. Why should a cubic arrangement have less energy than the simple helix?
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig1_blue_phases.pdf}
+\caption{The regions of Theorem~\ref{thm:bp_supremacy}, drawn for $L_2+L_3=0$, that is $\gamma=\frac14$. (a)~Inside the green region, the cubic state $O^5$ has less energy than the isotropic liquid and than every one-dimensional periodic state; the dashed curve bounds the corresponding region of $O^8$, the symmetry of blue phase~I. Above the line $d=\frac1{27}$ the isotropic liquid is the only minimizer (Theorem~\ref{thm:chiral_floor}). The markers show the parameters of numerical computations. (b)~Energies at $\kappa=1$. The energies of the two cubic trial states (blue and purple) lie below the lower bound for all one-dimensional periodic states (orange), and above the lower bound for all periodic states (dashed). The markers are energies found by numerical minimization (Section~\ref{sec:numerics}). They are illustrations and no part of the proof.}
+\label{fig:blue_phase}
+\end{figure}
+
+\begin{table}[!tp]
+\centering
+\footnotesize
+\caption{What was known and what this paper adds.}
+\label{tab:known}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+\textbf{Subject} & \textbf{Known} & \textbf{In this paper} \\
+\midrule
+Gradient energy & it splits into five helicity modes, and the mode $m=+2$ gains most from the chirality \cite{BelyakovDmitrienko1985,WrightMermin1989} & the mode $m=+2$ has the lowest minimum over all wave numbers, for all elastic constants for which the gradient energy is coercive (Theorem~\ref{thm:chiral_floor}(a)) \\
+\addlinespace[2pt]
+All periodic states in three dimensions & energies of trial states with finitely many Fourier modes, and numerical minimization & a lower bound for the energy of every periodic state, and a proof that the isotropic liquid is the only minimizer for $d>\frac1{27}$ (Theorem~\ref{thm:chiral_floor}(b)) \\
+\addlinespace[2pt]
+One-dimensional states & energies of helices with finitely many harmonics & a lower bound for every period, all harmonics and every biaxiality, if $(1-\gamma)\kappa^2+d>\frac13$ (Theorem~\ref{thm:bp_supremacy}(a)) \\
+\addlinespace[2pt]
+Cubic states against one-dimensional states & phase diagrams from truncated or numerical energies \cite{GrebelHornreichShtrikman1983,GrebelHornreichShtrikman1984,DupuisMarenduzzoYeomans2005} & a proof that $O^5$ and $O^8$ have strictly less energy, in explicit open regions of the parameters (Theorem~\ref{thm:bp_supremacy}(b)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the theory of Landau and de Gennes a state is a field $\Q(\bv{x})$ of symmetric traceless $3\times3$ matrices, and the question becomes a comparison of energies. Grebel, Hornreich and Shtrikman \cite{GrebelHornreichShtrikman1983,GrebelHornreichShtrikman1984}, Belyakov and Dmitrienko \cite{BelyakovDmitrienko1985} and Wright and Mermin \cite{WrightMermin1989} computed the energies of helices and of cubic states from a small number of Fourier modes, and Meiboom, Sammon and Brinkman \cite{MeiboomSammonBrinkman1983} described the blue phases as lattices of disclinations. Dupuis, Marenduzzo and Yeomans \cite{DupuisMarenduzzoYeomans2005} minimized the full energy numerically. These works explain why the blue phases appear. They do not prove it, because a one-dimensional state may have any period, infinitely many harmonics and any biaxiality, and a computation with finitely many modes gives no lower bound for the energy of all such states.
+
+\subsection{Results}
+
+After rescaling, the energy $\tilde f[\Q]$ of a periodic state depends on three numbers: the chirality $\kappa>0$, the reduced temperature $d$, and a number $\gamma\in(0,1)$ that depends only on the elastic constants, with $\gamma=\frac14$ if $L_2+L_3=0$. The isotropic liquid is $\Q\equiv\bv{0}$ and has the energy $0$. The exact definitions stand in Section~\ref{sec:setting}. We prove three bounds.
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{All periodic states, Theorem~\ref{thm:chiral_floor}.} Every periodic state in three dimensions satisfies
+  \begin{equation*}
+    \tilde f[\Q] \;\ge\; \min_{r\ge0}\Bigl[\frac d2 r^2 - \frac{r^3}{3\sqrt6} + \frac{r^4}4\Bigr].
+  \end{equation*}
+  For $d>\frac1{27}$ the isotropic liquid is therefore the only minimizer.
+  \item \emph{All one-dimensional periodic states, Theorem~\ref{thm:bp_supremacy}(a).} If $(1-\gamma)\kappa^2+d>\frac13$, then every periodic state $\Q(z)$ that depends on one coordinate satisfies
+  \begin{equation*}
+    \tilde f[\Q(z)] \;\ge\; 0 \quad\text{for } d\ge0, \qquad
+    \tilde f[\Q(z)] \;\ge\; -\frac{d^2}{4\theta} \quad\text{for } d<0, \qquad \theta = 1-\frac1{3((1-\gamma)\kappa^2+d)}.
+  \end{equation*}
+  \item \emph{Two cubic states, Theorem~\ref{thm:bp_supremacy}(b).} An explicit state with the symmetry $O^5$ has negative energy for all $d<\frac{529}{17964}\approx0.0294$, and an explicit state with the symmetry $O^8$ for all $d<\frac{50}{4041}\approx0.0124$.
+\end{enumerate}
+Together, (2) and (3) answer the question in explicit regions of the parameters. If $(1-\gamma)\kappa^2\ge\frac13$ and $0<d<\frac{50}{4041}$, both cubic states have less energy than the isotropic liquid and than every one-dimensional periodic state, and for $O^5$ this holds up to $d<\frac{529}{17964}$. For negative $d$ it holds as long as $(1-\gamma)\kappa^2+d>\frac13$ and the energy of the cubic state lies below the bound in (2). At $\kappa=1$ and $L_2+L_3=0$, for example, this reaches down to $d\approx-0.189$ for $O^5$ and to $d\approx-0.126$ for $O^8$. Figure~\ref{fig:blue_phase} shows the regions, and Table~\ref{tab:known} compares our results with what was known.
+
+\subsection{Why three dimensions help}
+
+The proof shows a simple mechanism. The chirality lowers the energy most for one helicity mode, $m=+2$. In a one-dimensional state all wave vectors are parallel to one axis $\ehat_z$. We split $\Q$ into the part $\Q_2$ with the helicities $\pm2$ about this axis and the rest, whose norm we call $\rho$. For $\Q_2$ alone the cubic term $\tr\Q^3$ of the energy vanishes, although this is the term that favors order near the transition. A one-dimensional state can use the cubic term only through the rest, and we prove the sharp inequality
+\begin{equation*}
+  \tr(\Q^3) \;\le\; \sqrt{\tfrac32}\;\rho\,|\Q|^2 .
+\end{equation*}
+But the rest gains less from the chirality, and at high chirality this costs more than the cubic term can return. A cubic state has wave vectors in six directions. Each of its waves can be in the best mode $m=+2$, and the waves together still have a positive average of $\tr\Q^3$.
+
+\subsection{What the results do not say}
+
+The energies of the two cubic states are upper bounds from explicit trial states, so the regions are sufficient and not sharp. We do not determine the minimizer among all periodic states: another cubic structure, for example blue phase~II with the symmetry $O^2$, or a state without cubic symmetry may have still less energy. For $\frac{529}{17964}\le d<\frac1{27}$ our bounds do not decide whether some periodic state has negative energy. We compare states that are periodic, with energies per unit volume.
+
+\subsection{Relation to earlier work}
+
+The decomposition into helicity modes in Theorem~\ref{thm:chiral_floor}(a), the preference for $m=+2$ and the energy of the single-shell $O^5$ state are due to Belyakov and Dmitrienko \cite{BelyakovDmitrienko1985} and Wright and Mermin \cite{WrightMermin1989}. Our paper goes farther in one respect: it bounds the energy of every competitor from below, without truncation. For all periodic states this is the bound (1). For one-dimensional states it is the bound (2), which rests on the inequality for $\tr\Q^3$ displayed above, and which we compare with the exact energies of $O^5$ and $O^8$. We know of no earlier proof that a three-dimensional state has less energy than every one-dimensional periodic one. In the mathematical literature on the Landau--de Gennes energy, Majumdar and Zarnescu \cite{MajumdarZarnescu2010} studied minimizers in the limit of small elastic constants, without the chiral term.
+
+Section~\ref{sec:setting} contains the definitions, Section~\ref{sec:theorems} the two theorems, and Section~\ref{sec:proofs} their proofs. Section~\ref{sec:numerics} compares the bounds with computations, and Section~\ref{sec:scope} ends with an open question.
+
+\section{Setting}
+\label{sec:setting}
+
+\subsection{The energy}
+
+Let $\Szero := \{\Q \in \R^{3\times 3} : \Q^T = \Q,\; \tr\Q = 0\}$ with inner product $\bv{A}:\bv{B} = \tr(\bv{A}\bv{B})$ and Frobenius norm $|\Q| = \sqrt{\tr(\Q^2)}$. A periodic state is a field $\Q$ on a three-torus $\T^3 = \R^3/\Lambda$ of volume $|\T^3|$, where $\Lambda$ is any lattice, with components in the Sobolev space $H^1_{\mathrm{per}}(\T^3)$. We write $\langle\,\cdot\,\rangle$ for the average over $\T^3$. With elastic moduli $(L_1, L_2, L_3)$, the chirality $q_0 > 0$ (a wave number), and Landau coefficients $a\in\R$, $b>0$, $c>0$, the chiral Landau--de Gennes free energy per unit volume is
+\begin{equation}\label{eq:LdG_functional}
+  f_{\mathrm{LdG}}[\Q] := \frac{1}{|\T^3|}\int_{\T^3} \Big[f_{\mathrm{grad}}(\Q) + f_B(\Q)\Big]\,dV,
+\end{equation}
+where $f_{\mathrm{grad}}(\Q) := \frac{L_1}{2}|\nabla\Q|^2 + \frac{L_2}{2}|\nabla\cdot\Q|^2 + \frac{L_3}{2}\partial_i Q_{jk}\partial_j Q_{ik} + 2q_0 L_1 \Q:(\nabla\times\Q)$, $f_B(\Q) := \frac{a}{2}|\Q|^2 - \frac{b}{3}\tr(\Q^3) + \frac{c}{4}|\Q|^4$, $(\nabla\cdot\Q)_j := \partial_i Q_{ij}$, and $(\nabla\times\Q)_{ij} := \varepsilon_{ipq}\partial_p Q_{qj}$ (Einstein summation over $i,j,k,p,q\in\{1,2,3\}$).
+
+In the periodic case $L_2$ and $L_3$ enter only through their sum $L_{23} := L_2+L_3$, because $\langle\partial_i Q_{jk}\partial_j Q_{ik}\rangle = \langle|\nabla\cdot\Q|^2\rangle$. The coefficient $a$ grows with the temperature. The isotropic liquid is $\Q\equiv\bv{0}$, with $f_{\mathrm{LdG}} = 0$.
+
+The energy has two dimensionless parameters and one ratio of elastic constants. We set
+\begin{equation}\label{eq:parameters}
+  \kappa := \frac{2q_0\sqrt{L_1c}}{b} > 0, \qquad d := \frac{ac}{b^2}-\kappa^2, \qquad \gamma := \frac{L_1}{4(L_1+\frac12L_{23})}, \qquad \tilde f[\Q] := \frac{c^3}{b^4}\,f_{\mathrm{LdG}}[\Q].
+\end{equation}
+We call $\kappa$ the chirality and $d$ the reduced temperature.
+
+\subsection{Helicity components}
+
+For a unit vector $\hat{\bv{k}}$, choose a right-handed orthonormal triad $\{\bv{e}_1,\bv{e}_2,\hat{\bv{k}}\}$ and set $\bv{e}_\pm := (\bv{e}_1\pm i\bv{e}_2)/\sqrt{2}$. An orthonormal basis of $\Szero\otimes\mathbb{C}$ is
+\begin{equation}\label{eq:spin2_basis}
+  \bv{M}_0(\hat{\bv{k}}) := \frac{3\hat{\bv{k}}\otimes\hat{\bv{k}} - \bv{I}}{\sqrt{6}},
+  \qquad
+  \bv{M}_{\pm 1}(\hat{\bv{k}}) := \frac{\hat{\bv{k}}\otimes\bv{e}_\pm + \bv{e}_\pm\otimes\hat{\bv{k}}}{\sqrt{2}},
+  \qquad
+  \bv{M}_{\pm 2}(\hat{\bv{k}}) := \bv{e}_\pm\otimes\bv{e}_\pm.
+\end{equation}
+
+Another choice of $\bv{e}_1,\bv{e}_2$ changes the $\bv{M}_m$ only by phase factors. For a field $\Q$ with the Fourier series $\Q(\bv{x}) = \sum_{\bv{k}\in\Lambda^*}\hat{\Q}(\bv{k})e^{i\bv{k}\cdot\bv{x}}$, where $\Lambda^*$ is the dual lattice, and for $\bv{k}\neq\bv{0}$, we call
+\begin{equation}\label{eq:components}
+  \hat{\Q}_m(\bv{k}) := \bigl(\bv{M}_{-m}(\hat{\bv{k}})^*:\hat{\Q}(\bv{k})\bigr)\,\bv{M}_{-m}(\hat{\bv{k}}), \qquad m\in\{-2,-1,0,1,2\},
+\end{equation}
+the helicity components of $\hat{\Q}(\bv{k})$. The sign is chosen so that for $q_0>0$ the components with $m>0$ are those whose energy the chirality lowers.
+
+We also split a single matrix $\Q\in\Szero$ along a fixed axis $\ehat_z$. We write $\Q = \Q_0+\Q_1+\Q_2$, where $\Q_0$, $\Q_1$ and $\Q_2$ are the orthogonal projections of $\Q$ onto the spans of $\bv{M}_0(\ehat_z)$, of $\bv{M}_{\pm1}(\ehat_z)$ and of $\bv{M}_{\pm2}(\ehat_z)$. These three parts are real.
+
+\subsection{Two cubic states}
+
+On the cube $[0, \frac{\sqrt{2}\pi}{q_0}]^3$ with periodic boundary conditions we define a family of real symmetric traceless fields with six waves along the directions $\langle110\rangle$ ($\bv{k}_j = 2q_0\hat{\bv{k}}_j$) parameterized by phases $\boldsymbol{\phi} = (\phi_1,\dots,\phi_6)$:
+\begin{equation}\label{eq:QO8_explicit}
+  \Q_{\boldsymbol{\phi}}(\bv{x}) := \sum_{j=1}^{6}\Big[\big(\bv{e}_1^{(j)}\otimes\bv{e}_1^{(j)} - \bv{e}_2^{(j)}\otimes\bv{e}_2^{(j)}\big)\cos(\bv{k}_j\cdot\bv{x} + \phi_j)
+  + \big(\bv{e}_1^{(j)}\otimes\bv{e}_2^{(j)} + \bv{e}_2^{(j)}\otimes\bv{e}_1^{(j)}\big)\sin(\bv{k}_j\cdot\bv{x} + \phi_j)\Big],
+\end{equation}
+with six right-handed orthonormal frames ($\bv{e}_1^{(j)}\times\bv{e}_2^{(j)} = \hat{\bv{k}}_j$):
+\begin{align*}
+  j=1:\; &\hat{\bv{k}}_1 = \tfrac{1}{\sqrt{2}}(1,1,0),\; &\bv{e}_1^{(1)} &= \tfrac{1}{\sqrt{2}}(1,-1,0),\; &\bv{e}_2^{(1)} &= (0,0,-1); \\
+  j=2:\; &\hat{\bv{k}}_2 = \tfrac{1}{\sqrt{2}}(1,-1,0),\; &\bv{e}_1^{(2)} &= \tfrac{1}{\sqrt{2}}(-1,-1,0),\; &\bv{e}_2^{(2)} &= (0,0,-1); \\
+  j=3:\; &\hat{\bv{k}}_3 = \tfrac{1}{\sqrt{2}}(0,1,1),\; &\bv{e}_1^{(3)} &= \tfrac{1}{\sqrt{2}}(0,1,-1),\; &\bv{e}_2^{(3)} &= (-1,0,0); \\
+  j=4:\; &\hat{\bv{k}}_4 = \tfrac{1}{\sqrt{2}}(0,1,-1),\; &\bv{e}_1^{(4)} &= \tfrac{1}{\sqrt{2}}(0,-1,-1),\; &\bv{e}_2^{(4)} &= (-1,0,0); \\
+  j=5:\; &\hat{\bv{k}}_5 = \tfrac{1}{\sqrt{2}}(1,0,1),\; &\bv{e}_1^{(5)} &= (0,1,0),\; &\bv{e}_2^{(5)} &= \tfrac{1}{\sqrt{2}}(-1,0,1); \\
+  j=6:\; &\hat{\bv{k}}_6 = \tfrac{1}{\sqrt{2}}(-1,0,1),\; &\bv{e}_1^{(6)} &= (0,1,0),\; &\bv{e}_2^{(6)} &= \tfrac{1}{\sqrt{2}}(-1,0,-1).
+\end{align*}
+
+The two states of this paper are
+\begin{equation}\label{eq:two_states}
+  \Q_{O^5} := \Q_{\boldsymbol{\phi}} \text{ with } \boldsymbol{\phi} = (0,0,0,0,0,0), \qquad
+  \Q_{O^8} := \Q_{\boldsymbol{\phi}} \text{ with } \boldsymbol{\phi} = \bigl(0,0,0,\pi,\tfrac{\pi}{2},\tfrac{3\pi}{2}\bigr).
+\end{equation}
+They differ only in the phases of the six waves. The first has the symmetry of the space group $I432$, which is also written $O^5$, and the second that of $I4_132$, which is written $O^8$ and is the symmetry of blue phase~I.
+
+\section{Theorems}
+\label{sec:theorems}
+
+The first theorem concerns all periodic states in three dimensions.
+
+\begin{theorem}[All periodic states]\label{thm:chiral_floor}
+Consider the chiral Landau--de Gennes free energy~\eqref{eq:LdG_functional} on any periodic three-torus $\T^3 = \R^3/\Lambda$ with $q_0 > 0$, $b > 0$, $c > 0$, $a\in\R$, and elastic moduli $(L_1, L_2, L_3)$ in the cone in which the gradient energy is coercive for periodic fields,
+\begin{equation}\label{eq:coercivity_cone}
+  L_1 > 0, \qquad L_{23} := L_2 + L_3 > -\frac{3}{2}L_1.
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Helicity modes and the dominance of $m=+2$.} We use the decomposition of Belyakov and Dmitrienko~\cite{BelyakovDmitrienko1985} and Wright and Mermin~\cite{WrightMermin1989}. Splitting each Fourier mode $\hat{\Q}(\bv{k})$ ($\bv{k}\in\Lambda^*\setminus\{\bv{0}\}$) of $\Q \in H^1_{\mathrm{per}}(\T^3;\Szero)$ orthogonally into its five helicity components $\hat{\Q}_m(\bv{k})$ of~\eqref{eq:components}, with $\hat{\bv{k}} = \bv{k}/|\bv{k}|$, yields
+  \begin{equation}\label{eq:thm3a}
+    \frac{1}{|\T^3|}\int_{\T^3} f_{\mathrm{grad}}(\Q)\,dV = \sum_{\bv{k}\in\Lambda^*\setminus\{\bv{0}\}}\sum_{m=-2}^{2} \mu_m(|\bv{k}|)\,|\hat{\Q}_m(\bv{k})|^2,
+  \end{equation}
+  with $\mu_0(k) = \frac{1}{2}(L_1 + \frac{2}{3}L_{23})k^2$, $\mu_{\pm 1}(k) = \frac{1}{2}(L_1 + \frac{1}{2}L_{23})k^2 \mp q_0 L_1 k$, and $\mu_{\pm 2}(k) = \frac{L_1}{2}k^2 \mp 2q_0 L_1 k$. In the whole cone~\eqref{eq:coercivity_cone}, after minimization over all $k \ge 0$, the mode $m=+2$ has the strictly lowest energy:
+  \begin{equation}\label{eq:thm3a_dom}
+    \min_{k\ge 0}\mu_{+2}(k) = -2L_1 q_0^2 \;<\; -\frac{L_1^2 q_0^2}{2(L_1 + \frac{1}{2}L_{23})} = \min_{k\ge 0}\mu_{+1}(k) \;<\; 0 = \min_{k\ge 0}\mu_0(k),
+  \end{equation}
+  while $\min_{k\ge0}\mu_{-1}(k) = \min_{k\ge0}\mu_{-2}(k) = 0$. The ratio of the first two minima is $\frac{\min\mu_{+1}}{\min\mu_{+2}} = \frac{L_1}{4(L_1 + \frac{1}{2}L_{23})} = \gamma \in (0, 1)$. The $m=+1$ minimum meets $-2L_1 q_0^2$ if and only if $(L_1, L_{23})$ reaches the boundary $L_{23} = -\frac{3}{2}L_1$ of the cone, where $\mu_{+1}$ has its minimum at $k = 4q_0$. (At a fixed discrete wavevector magnitude $k$ on a small torus, $\mu_{+1}(k) < \mu_{+2}(k)$ whenever $L_{23} < 0$ and $k > 4q_0 L_1/|L_{23}|$. The lower bound below needs only the minima over all $k\ge0$.)
+  \item \textbf{A lower bound for all periodic states.} For every lattice $\Lambda$ and every $\Q \in H^1_{\mathrm{per}}(\T^3;\Szero)$, setting $a_{\mathrm{eff}} := a - 4L_1 q_0^2$,
+  \begin{equation}\label{eq:thm3b}
+    f_{\mathrm{LdG}}[\Q] \;\ge\; \min_{q\ge 0}\!\left[\frac{a_{\mathrm{eff}}}{2}q^2 - \frac{b}{3\sqrt{6}}q^3 + \frac{c}{4}q^4\right].
+  \end{equation}
+  In particular, if $a > 4L_1 q_0^2 + \frac{b^2}{27 c}$, or equivalently $d > \frac{1}{27}$, then $\Q \equiv \bv{0}$ is the unique global minimizer of $f_{\mathrm{LdG}}$ over all periodic 3D fields of arbitrary period and symmetry.
+\end{enumerate}
+\end{theorem}
+
+The second theorem compares one-dimensional states with cubic states.
+
+\begin{theorem}[Cubic states against one-dimensional states]\label{thm:bp_supremacy}
+Let $q_0,b,c>0$, let $a\in\R$, let the elastic moduli satisfy~\eqref{eq:coercivity_cone}, and let $\kappa$, $d$, $\gamma\in(0,1)$ and $\tilde f$ be defined by~\eqref{eq:parameters}.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{All one-dimensional periodic states.} For $\Q\in\Szero$ let $\Q = \Q_0 + \Q_1 + \Q_2$ be the splitting along the axis $\ehat_z$ from Section~\ref{sec:setting}, and set $s := \Q:\bv{M}_0(\ehat_z)$, $r_1 := |\Q_1|$, $r_2 := |\Q_2|$, $\rho := \sqrt{s^2+r_1^2}$, and $q := \sqrt{\rho^2+r_2^2} = |\Q|$. Then
+  \begin{equation}\label{eq:thm4a_cubic}
+    \tr(\Q^3) \;\le\; \frac{s^3}{\sqrt{6}} + \frac{\sqrt{6}}{4}\,s r_1^2 - \frac{\sqrt{6}}{2}\,s r_2^2 + \frac{3}{2\sqrt{2}}\,r_1^2 r_2 \;\le\; \sqrt{\frac{3}{2}}\,\rho\,q^2,
+  \end{equation}
+  where $\sqrt{3/2}$ is the sharp supremum of $\tr(\Q^3)/(\rho q^2)$ over $\{\Q\in\Szero : \rho > 0\}$ (approached as $r_1 = 0$, $r_2 = 1$, $s\uparrow 0^-$, not attained at finite $r_2/\rho$; when $\rho=0$, $\tr(\Q^3)=0$). Consequently, if $(1-\gamma)\kappa^2 + d > \frac{1}{3}$, then \emph{every} periodic field $\Q(z) \in H^1_{\mathrm{per}}(\R/P\Z;\Szero)$ that depends on one coordinate, with any period $P > 0$, any Fourier harmonics and any biaxiality, satisfies (we regard $\Q(z)$ as a field on a torus that is constant in $x$ and $y$)
+  \begin{equation}\label{eq:thm4a_1D}
+    \tilde{f}[\Q(z)] \;\ge\;
+    \begin{cases}
+      0, & d \ge 0, \\[6pt]
+      -\dfrac{d^2}{4\,\theta(\kappa, d, \gamma)}, & d < 0,
+    \end{cases}
+    \qquad
+    \theta(\kappa, d, \gamma) := 1 - \frac{1}{3\big((1-\gamma)\kappa^2 + d\big)} \in (0, 1).
+  \end{equation}
+  \item \textbf{Two cubic states.} Let $\Q_G$, $G\in\{O^5,O^8\}$, be the two fields~\eqref{eq:two_states}. Both satisfy $\nabla\cdot\Q_G \equiv \bv{0}$ (so the terms with $L_2$ and $L_3$ contribute nothing to the energy) and $\nabla\times\Q_G \equiv -2q_0\Q_G$, and the averages $(I_2^{(G)}, I_3^{(G)}, I_4^{(G)}) := (\langle|\Q_G|^2\rangle, \langle\tr(\Q_G^3)\rangle, \langle|\Q_G|^4\rangle)$ are $(12, \frac{69}{4}, \frac{1497}{8})$ for $O^5$ and $(12, \frac{15}{\sqrt{2}}, \frac{1347}{8})$ for $O^8$. The trial fields $\Q = \frac{b}{c}A\,\Q_G$ with the best amplitude $A\ge0$ give
+  \begin{equation}\label{eq:thm4b}
+  \begin{aligned}
+    \inf_{\Q\in H^1_{\mathrm{per}}}\tilde{f}[\Q] \;\le\; \tilde{f}_{G}(d) &:= \min_{A\ge 0}\!\left[\frac{d}{2}I_2^{(G)} A^2 - \frac{1}{3}I_3^{(G)} A^3 + \frac{1}{4}I_4^{(G)} A^4\right] < 0 \qquad \forall d < d_{\mathrm{crit}}^{G}, \\
+    d_{\mathrm{crit}}^{O^5} &= \frac{529}{17964} \approx 0.0294478, \qquad
+    d_{\mathrm{crit}}^{O^8} = \frac{50}{4041} \approx 0.0123732.
+  \end{aligned}
+  \end{equation}
+  Consider the explicit open regions $\mathcal{R}_{\mathrm{BP}}^{G} := \{(\kappa, d) : (1-\gamma)\kappa^2 + d > \frac{1}{3},\; d < d_{\mathrm{crit}}^{G},\; \tilde{f}_{G}(d) < -\frac{\max(0,-d)^2}{4\theta(\kappa,d,\gamma)}\}$. They contain all $(\kappa,d)$ with $\kappa \ge \frac{1}{\sqrt{3(1-\gamma)}}$ and $0<d<d_{\mathrm{crit}}^{G}$, and also points with $d<0$. For $(\kappa,d)\in\mathcal{R}_{\mathrm{BP}}^{G}$, the cubic state $\frac bcA\,\Q_G$ with the best amplitude has strictly less energy than the isotropic liquid and than every one-dimensional periodic field. This holds for all $(L_1, L_2, L_3)$ in~\eqref{eq:coercivity_cone}.
+\end{enumerate}
+\end{theorem}
+
+\section{Proofs}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chiral_floor}]
+\textbf{Step 1.1 (Helicity modes).}
+On $\T^3$, integrating by parts twice gives $\int_{\T^3}\partial_i Q_{jk}\partial_j Q_{ik}\,dV = \int_{\T^3}|\nabla\cdot\Q|^2\,dV$, so $L_2$ and $L_3$ enter exclusively through $L_{23} = L_2 + L_3$. For each $\bv{k}\in\Lambda^*\setminus\{\bv{0}\}$ we use the basis~\eqref{eq:spin2_basis}. Direct calculation gives $|\hat{\bv{k}}\cdot\bv{M}_0|^2 = \frac{2}{3}$, $|\hat{\bv{k}}\cdot\bv{M}_{\pm 1}|^2 = \frac{1}{2}$, $|\hat{\bv{k}}\cdot\bv{M}_{\pm 2}|^2 = 0$ (with mutually orthogonal vectors $\hat{\bv{k}}\cdot\bv{M}_m$), and using $i\hat{\bv{k}}\times\bv{e}_\pm = \pm\bv{e}_\pm$, $\bv{M}_m^*:(i\bv{k}\times\bv{M}_m) = \frac{m}{2}|\bv{k}|$ (with all cross-terms vanishing by $SO(2)$-equivariance around $\hat{\bv{k}}$). With the labels of~\eqref{eq:components}, where $\hat{\Q}_m$ is the part along $\bv{M}_{-m}$, Parseval's theorem yields~\eqref{eq:thm3a} with the stated functions $\mu_m(k)$.
+
+\textbf{Step 1.2 (The cone and the mode $m=+2$).}
+Positive definiteness of the $k^2$ coefficients requires $L_1 > 0$, $L_1 + \frac{1}{2}L_{23} > 0$, and $L_1 + \frac{2}{3}L_{23} > 0$, whose intersection is~\eqref{eq:coercivity_cone}. Completing the square gives $\min_{k\ge 0}\mu_{+2}(k) = -2L_1 q_0^2$ (at $k=2q_0$), $\min_{k\ge 0}\mu_{+1}(k) = -\frac{L_1^2 q_0^2}{2(L_1+\frac{1}{2}L_{23})}$ (at $k = \frac{q_0 L_1}{L_1+\frac{1}{2}L_{23}}$), and $\min_{k\ge 0}\mu_0(k) = 0$. For $m<0$ both terms of $\mu_m$ are non-negative, so the minimum is $0$, at $k=0$. The ratio $\gamma = \frac{L_1}{4(L_1+\frac{1}{2}L_{23})} < 1$ holds if and only if $L_{23} > -\frac{3}{2}L_1$, which proves~\eqref{eq:thm3a_dom} in the whole cone and the equality at $L_{23} = -\frac{3}{2}L_1$, where the minimum of $\mu_{+1}$ is at $k = 4q_0$.
+
+\textbf{Step 1.3 (The lower bound).}
+By Step~1.2 and Parseval's identity, $\frac{1}{|\T^3|}\int_{\T^3} f_{\mathrm{grad}}(\Q)\,dV \ge -2L_1 q_0^2\langle|\Q|^2\rangle$. Pointwise, maximizing $\tr(\Q^3) = \sum_{i=1}^3 \lambda_i^3$ subject to $\sum\lambda_i = 0$ and $\sum\lambda_i^2 = q^2$ gives $|\tr(\Q^3)| \le \frac{1}{\sqrt{6}}|\Q|^3$. Substituting yields~\eqref{eq:thm3b}. The quadratic factor $\frac{a_{\mathrm{eff}}}{2} - \frac{b}{3\sqrt{6}}q + \frac{c}{4}q^2$ has strictly negative discriminant iff $a_{\mathrm{eff}} > \frac{b^2}{27c}$, i.e., $a > 4L_1 q_0^2 + \frac{b^2}{27c}$, guaranteeing $f_{\mathrm{LdG}}[\Q] > 0$ for every $\Q\not\equiv\bv{0}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bp_supremacy}]
+\textbf{Step 2.1 (The cubic term).}
+For any $\Q\in\Szero$, rotate axes $(x,y)$ around $\ehat_z$ so that $\Q_1$ has $(x,z)$ entry $r_1/\sqrt{2}$ and $(y,z)$ entry $0$:
+\[
+  \Q = \begin{pmatrix}
+    -\frac{s}{\sqrt{6}} + \frac{r_2\cos\phi}{\sqrt{2}} & \frac{r_2\sin\phi}{\sqrt{2}} & \frac{r_1}{\sqrt{2}} \\
+    \frac{r_2\sin\phi}{\sqrt{2}} & -\frac{s}{\sqrt{6}} - \frac{r_2\cos\phi}{\sqrt{2}} & 0 \\
+    \frac{r_1}{\sqrt{2}} & 0 & \frac{2s}{\sqrt{6}}
+  \end{pmatrix}.
+\]
+Direct expansion yields $\tr(\Q^3) = \frac{s^3}{\sqrt{6}} + \frac{\sqrt{6}}{4}s r_1^2 - \frac{\sqrt{6}}{2}s r_2^2 + \frac{3}{2\sqrt{2}}r_1^2 r_2\cos\phi$. Maximizing over $\cos\phi\in[-1,1]$ gives the first inequality in~\eqref{eq:thm4a_cubic}; note that there is no term $r_2^3$, that is, $\tr(\Q_2^3) = 0$.
+
+\textbf{Step 2.2 (Proof of $\tr(\Q^3) \le \sqrt{\frac{3}{2}}\rho q^2$).}
+If $\rho = 0$ ($s=r_1=0$), both sides vanish. For $\rho > 0$, write $s = \rho c$ ($c\in[-1,1]$), $r_1^2 = \rho^2(1-c^2)$, and $r_2 = \rho t$ ($t\ge 0$). Dividing $\sqrt{\frac{3}{2}}\rho(\rho^2+r_2^2) - (\frac{s^3}{\sqrt{6}} + \frac{\sqrt{6}}{4}sr_1^2 - \frac{\sqrt{6}}{2}sr_2^2 + \frac{3}{2\sqrt{2}}r_1^2 r_2)$ by $\frac{\sqrt{6}}{2}\rho^3 > 0$ gives the quadratic polynomial in $t$:
+\[
+  P_c(t) := (1+c)t^2 - \frac{\sqrt{3}}{2}(1-c^2)t + \frac{c^3 - 3c + 6}{6}.
+\]
+Here $1+c \ge 0$, and $C(c) = \frac{c^3-3c+6}{6}$ is non-increasing on $[-1,1]$ with $C(c) \ge C(1) = \frac{2}{3} > 0$ (and $P_{-1}(t) = \frac{4}{3} > 0$). For $c\in(-1,1]$, the discriminant is
+\begin{align*}
+  \Delta(c) &= \frac{3}{4}(1-c^2)^2 - \frac{2}{3}(1+c)(c^3-3c+6) \\
+  &= \frac{1+c}{12}\big(c^3 - 9c^2 + 15c - 39\big) \;\le\; \frac{1+c}{12}(1 + 0 + 15 - 39) = -\frac{23(1+c)}{12} < 0,
+\end{align*}
+where we used $c^3\le1$, $-9c^2\le0$ and $15c\le15$. This proves $P_c(t) \ge 0$ for all $c\in[-1,1]$ and $t\ge 0$, hence~\eqref{eq:thm4a_cubic}. The constant is sharp: for $r_1=0$, $r_2=1$ and $s\uparrow0$ we have $\tr(\Q^3)/(\rho q^2) \to \frac{\sqrt6}2 = \sqrt{\frac32}$.
+
+\textbf{Step 2.3 (The bound for one-dimensional states).}
+For any one-dimensional periodic field $\Q(z) \in H^1_{\mathrm{per}}(\R/P\Z; \Szero)$, every Fourier wavevector $\bv{k} = (0,0,k_n)$ has the same axis $\ehat_z$. We write the field as $\frac bc\Q$ and apply Theorem~\ref{thm:chiral_floor}(a) to the parts $\Q_0$, $\Q_1$ and $\Q_2$. This gives
+\[
+  \tilde{f}\bigl[\tfrac bc\Q\bigr] \;\ge\; \left\langle \frac{\kappa^2 + d}{2}s^2 + \frac{(1-\gamma)\kappa^2 + d}{2}r_1^2 + \frac{d}{2}r_2^2 - \frac{1}{3}\tr(\Q^3) + \frac{1}{4}q^4 \right\rangle.
+\]
+By~\eqref{eq:thm4a_cubic} and AM--GM, for any $\alpha \in (0, 1]$, $\frac{1}{3}\tr(\Q^3) \le \frac{1}{\sqrt{6}}\rho q^2 \le \frac{1}{6\alpha}\rho^2 + \frac{\alpha}{4}q^4$. Since $\kappa^2 + d \ge (1-\gamma)\kappa^2 + d$: (i)~if $d \ge 0$ and $(1-\gamma)\kappa^2 + d \ge \frac{1}{3}$, setting $\alpha = 1$ makes every remaining term non-negative, so the energy is at least $0$; (ii)~if $d < 0$ and $(1-\gamma)\kappa^2 + d > \frac{1}{3}$, setting $\alpha = \frac{1}{3((1-\gamma)\kappa^2 + d)} \in (0,1)$ and $\theta := 1 - \alpha$ cancels the terms with $\rho^2$ and leaves $\tilde{f}[\frac bc\Q] \ge \langle \frac{d}{2}r_2^2 + \frac{\theta}{4}r_2^4\rangle \ge -\frac{d^2}{4\theta}$, proving~\eqref{eq:thm4a_1D}.
+
+\textbf{Step 2.4 (The two cubic states).}
+Each summand equals $\bv{M}_{-2}(\hat{\bv{k}}_j)e^{i(\bv{k}_j\cdot\bv{x}+\phi_j)} + \text{c.c.}$, so by Step~1.1, $\nabla\cdot\Q_{\boldsymbol{\phi}} \equiv \bv{0}$ (hence the $L_2$ density vanishes pointwise and the $L_3$ cell integral $\int_{\T^3}\partial_i Q_{jk}\partial_j Q_{ik}\,dV = \int_{\T^3}|\nabla\cdot\Q|^2\,dV = 0$ vanishes by periodic integration by parts) and $\nabla\times\Q_{\boldsymbol{\phi}} \equiv -2q_0\Q_{\boldsymbol{\phi}}$ for every $\boldsymbol{\phi}$. For $\boldsymbol{\phi} = (0,0,0,0,0,0)$ this is a body-centered cubic field that is invariant under all $24$ proper cubic rotations of $O$ about the half-cell cubic center $\bv{x}_0 = (0, \frac{\pi}{\sqrt{2}q_0}, 0)$, where $\Q_{O^5}(\bv{x}_0) = \bv{0}$ (equivalently about the origin under the shifted phases $(\pi,\pi,\pi,\pi,0,0)$, symmorphic space group $I432 = O^5$; at $\bv{x}=\bv{0}$ with zero phases $\Q_{O^5}(\bv{0}) = \operatorname{diag}(-2,4,-2)$ retains an $8$-element subgroup).
+
+The averages are finite sums of Fourier coefficients: over the $48$ ordered closed equilateral triads $\bv{k}_a+\bv{k}_b+\bv{k}_c=\bv{0}$ ($8$ unordered triangles) for $I_3$, and over the $540$ ordered closed quartets $\bv{k}_a+\bv{k}_b+\bv{k}_c+\bv{k}_d=\bv{0}$ for $I_4$. They are easy to check in another way. In the variables $\sqrt2q_0\bv{x}$ the entries of $\Q_{\boldsymbol{\phi}}$ are trigonometric polynomials of degree at most $1$ in each variable, so $I_2$, $I_3$ and $I_4$ are exactly the means of $|\Q_G|^2$, $\tr(\Q_G^3)$ and $|\Q_G|^4$ over the $125$ points of a uniform $5\times5\times5$ grid in the period cube. For $O^5$ this gives $I_2^{(O^5)} = 12$, $I_3^{(O^5)} = \frac{69}{4}$, $I_4^{(O^5)} = \frac{1497}{8}$, and $d_{\mathrm{crit}}^{O^5} = \frac{2(69/4)^2}{9\cdot 12\cdot(1497/8)} = \frac{529}{17964}$. For $\boldsymbol{\phi} = (0,0,0,\pi,\frac{\pi}{2},\frac{3\pi}{2})$ the space group is the non-symmorphic body-centered cubic group $I4_132 = O^8$ (the symmetry of blue phase~I, containing $4_1$ screw axes; no point is fixed by all $24$ rotations), with the averages $I_2^{(O^8)} = 12$, $I_3^{(O^8)} = \frac{15}{\sqrt{2}}$ ($(I_3^{(O^8)})^2 = \frac{225}{2}$), $I_4^{(O^8)} = \frac{1347}{8}$, and $d_{\mathrm{crit}}^{O^8} = \frac{2(225/2)}{9\cdot 12\cdot(1347/8)} = \frac{50}{4041}$. For either $G\in\{O^5, O^8\}$, the trial field $\Q = \frac{b}{c}A\,\Q_G$ has the energy $\tilde{f}[\frac{b}{c}A\,\Q_G] = \frac{d}{2}I_2^{(G)} A^2 - \frac{1}{3}I_3^{(G)} A^3 + \frac{1}{4}I_4^{(G)} A^4$, which attains a strictly negative minimum iff $d < d_{\mathrm{crit}}^G$; comparing $\tilde{f}_G(d)$ with $0$ and with~\eqref{eq:thm4a_1D} proves the last statement of the theorem. For $(1-\gamma)\kappa^2>\frac13$ the region also contains points with $d<0$, by continuity, because $\tilde f_G(0)<0$.
+\end{proof}
+
+\section{Comparison with computations}
+\label{sec:numerics}
+
+The proofs above use no numerical approximation. As an illustration we minimized the energy numerically, in double precision, with derivatives computed by the fast Fourier transform. The ratio of the elastic constants is $L_{23}/L_1$, and the cone~\eqref{eq:coercivity_cone} is $L_{23}/L_1>-\frac32$.
+
+\subsection{Cubic and one-dimensional states}
+
+For the cubic states we started from $\frac bcA\,\Q_{O^5}$ and $\frac bcA\,\Q_{O^8}$ on grids with $64^3$ and $128^3$ points, and we minimized over all Fourier coefficients of the grid and over the period of the cube with a quasi-Newton method. The names $O^5$ and $O^8$ in Table~\ref{tab:energies} refer to the state at the start. For the one-dimensional states we minimized over all harmonics on $256$ points and over the period, from two initial states. If no energy below $0$ was found, the isotropic liquid with the energy $0$ is listed.
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Energies $10^3\tilde f$ of fifteen runs inside the regions $\mathcal{R}_{\mathrm{BP}}^{O^5}$ and $\mathcal{R}_{\mathrm{BP}}^{O^8}$. In each row the energies do not decrease from left to right, as the theorems demand: the lower bound~\eqref{eq:thm3b} for all periodic states, the energy of the cubic state after numerical minimization, the exact energy $\tilde f_G(d)$ of the trial state, the lower bound~\eqref{eq:thm4a_1D} for all one-dimensional periodic states, and the least energy of a one-dimensional state that we found numerically.}
+\label{tab:energies}
+\begin{tabular}{@{}ccccc@{\qquad}rrrrr@{}}
+\toprule
+& & & & & \multicolumn{1}{c}{all periodic} & \multicolumn{2}{c}{cubic state} & \multicolumn{2}{c}{one-dimensional states} \\
+\cmidrule(lr){6-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+$G$ & $\kappa$ & $d$ & $L_{23}/L_1$ & grid & bound & minimized & trial & bound & minimized \\
+\midrule
+$O^5$ & $1.0$ & $+0.015$ & $0$ & $64^3$ & $-1.181$ & $-0.525$ & $-0.452$ & $0$ & $0$ \\
+$O^5$ & $1.0$ & $+0.010$ & $0$ & $128^3$ & $-1.533$ & $-0.741$ & $-0.656$ & $0$ & $0$ \\
+$O^5$ & $1.0$ & $+0.005$ & $0$ & $64^3$ & $-1.911$ & $-0.981$ & $-0.881$ & $0$ & $0$ \\
+$O^5$ & $1.0$ & $-0.020$ & $0$ & $64^3$ & $-4.175$ & $-2.467$ & $-2.293$ & $-0.184$ & $-0.141$ \\
+$O^5$ & $1.0$ & $-0.050$ & $-1.0$ & $64^3$ & $-7.643$ & $-4.973$ & $-4.557$ & $-2.411$ & $-0.922$ \\
+$O^5$ & $1.0$ & $-0.050$ & $0$ & $64^3$ & $-7.643$ & $-4.835$ & $-4.557$ & $-1.193$ & $-0.923$ \\
+$O^5$ & $1.0$ & $-0.050$ & $0$ & $128^3$ & $-7.643$ & $-4.832$ & $-4.557$ & $-1.193$ & $-0.923$ \\
+$O^5$ & $1.0$ & $-0.050$ & $+1.5$ & $64^3$ & $-7.643$ & $-4.793$ & $-4.557$ & $-1.065$ & $-0.918$ \\
+$O^5$ & $1.5$ & $-0.050$ & $0$ & $64^3$ & $-7.643$ & $-4.705$ & $-4.557$ & $-0.785$ & $-0.731$ \\
+$O^5$ & $1.5$ & $-0.050$ & $+1.0$ & $128^3$ & $-7.643$ & $-4.688$ & $-4.557$ & $-0.765$ & $-0.731$ \\
+$O^5$ & $2.0$ & $-0.050$ & $0$ & $64^3$ & $-7.643$ & $-4.647$ & $-4.557$ & $-0.705$ & $-0.670$ \\
+$O^8$ & $1.0$ & $+0.005$ & $0$ & $64^3$ & $-1.911$ & $-0.426$ & $-0.113$ & $0$ & $0$ \\
+$O^8$ & $1.0$ & $-0.020$ & $0$ & $128^3$ & $-4.175$ & $-1.608$ & $-0.854$ & $-0.184$ & $-0.141$ \\
+$O^8$ & $1.5$ & $-0.020$ & $-1.0$ & $64^3$ & $-4.175$ & $-1.285$ & $-0.854$ & $-0.143$ & $-0.100$ \\
+$O^8$ & $1.5$ & $-0.020$ & $+1.0$ & $64^3$ & $-4.175$ & $-1.268$ & $-0.854$ & $-0.122$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:energies} lists all fifteen runs inside the regions of Theorem~\ref{thm:bp_supremacy}. One more run, for $O^5$ at $(\kappa,d)=(0.6,-0.02)$ and $L_{23}=0$, lies outside the regions, because there $(1-\gamma)\kappa^2+d = 0.25 < \frac13$. In the run with $\kappa=1.5$, $d=-0.02$ and $L_{23}/L_1=1$ the one-dimensional minimization found no state below $0$, although the helix that consists of the mode $m=+2$ alone has the energy $-d^2/4 = -1.0\cdot10^{-4}$. This value, too, lies above our lower bound $-1.219\cdot10^{-4}$ and above the energies of the cubic states.
+
+\subsection{Random initial states}
+
+In seven further runs on $64^3$ points, at $\kappa=1$, $d=-0.05$ and for $L_{23}/L_1$ between $-1.4$ and $2$, we started from random three-dimensional fields and minimized over the field and the period. All final energies lie between $-2.04\cdot10^{-3}$ and $-1.48\cdot10^{-3}$, above the lower bound $-7.6425\cdot10^{-3}$ of Theorem~\ref{thm:chiral_floor}. They also lie above the energy of the state $O^5$, so these runs ended in local minima. For a wave vector $\bv{k}\neq\bv{0}$ let
+\begin{equation*}
+  h(\bv{k}) := -\frac{\operatorname{Re}\bigl(\hat{\Q}(\bv{k})^*:\widehat{\nabla\times\Q}(\bv{k})\bigr)}{|\bv{k}|\,|\hat{\Q}(\bv{k})|^2},
+\end{equation*}
+which equals $\frac m2$ for a pure mode $m$. Between $99.36\%$ and $99.99\%$ of $\sum_{\bv{k}\neq\bv{0}}|\hat{\Q}(\bv{k})|^2$ belongs to wave vectors with $h(\bv{k})>0.75$, also for $L_{23}/L_1=-1.4$, close to the boundary of the cone. This agrees with the preference for $m=+2$ in Theorem~\ref{thm:chiral_floor}(a).
+
+\section{Scope and an open question}
+\label{sec:scope}
+
+Theorem~\ref{thm:bp_supremacy} proves without a Fourier truncation of the competitors that the cubic states $O^5$ and $O^8$ have less energy than every one-dimensional periodic state and than the isotropic liquid in $\mathcal{R}_{\mathrm{BP}}^{O^5}$ and $\mathcal{R}_{\mathrm{BP}}^{O^8}$, and Theorem~\ref{thm:chiral_floor} bounds the energy of all periodic states in three dimensions from below. Which three-dimensional state is the minimizer for given $(\kappa,d)$ remains open. Candidates are the structures of blue phase~I ($O^8$) and blue phase~II ($O^2$), the structure $O^5$, and states without a lattice, as in blue phase~III.
+
+At high chirality one can ask a sharper question. A field $\Q$ with $\nabla\cdot\Q=0$ and $\nabla\times\Q=-2q_0\Q$ consists of modes $m=+2$ with $|\bv{k}|=2q_0$ only, so it has the least possible gradient energy. As in Step~2.4, a suitable multiple of it has negative energy if and only if $d<\frac{\tau}{27}$, where
+\begin{equation*}
+  \tau[\Q] := \frac{6\,\langle\tr(\Q^3)\rangle^2}{\langle|\Q|^2\rangle\,\langle|\Q|^4\rangle} .
+\end{equation*}
+The inequalities $|\tr(\Q^3)|\le\frac1{\sqrt6}|\Q|^3$ and Cauchy--Schwarz give $\tau\le1$. For our two states, $\tau[\Q_{O^5}] = 27\cdot\frac{529}{17964}\approx0.795$ and $\tau[\Q_{O^8}] = 27\cdot\frac{50}{4041}\approx0.334$.
+
+\medskip
+\noindent\textbf{Open question.} What is the supremum $\tau_*$ of $\tau[\Q]$ over all fields with $\nabla\cdot\Q=0$ and $\nabla\times\Q=-2q_0\Q$ that are periodic, or more generally almost periodic, so that the averages exist? Is $\tau_*$ strictly less than $1$?
+
+\medskip
+The number $\tau_*/27$ is the supremum of the reduced temperatures at which such a field can have less energy than the isotropic liquid.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{WrightMermin1989} David C.~Wright and N.~David~Mermin, \emph{Crystalline liquids: the blue phases}, Reviews of Modern Physics \textbf{61} (1989), 385--432. \href{https://doi.org/10.1103/RevModPhys.61.385}{doi:10.1103/RevModPhys.61.385}.
+
+\bibitem{deGennesProst1993} P.~G.~de Gennes and J.~Prost, \emph{The Physics of Liquid Crystals}, 2nd edition, Oxford University Press, Oxford, 1993. \href{https://doi.org/10.1093/oso/9780198520245.001.0001}{doi:10.1093/oso/9780198520245.001.0001}.
+
+\bibitem{BelyakovDmitrienko1985} V.~A.~Belyakov and V.~E.~Dmitrienko, \emph{The blue phase of liquid crystals}, Soviet Physics Uspekhi \textbf{28} (1985), 535--562. \href{https://doi.org/10.1070/PU1985v028n07ABEH003870}{doi:10.1070/PU1985v028n07ABEH003870}.
+
+\bibitem{GrebelHornreichShtrikman1983} H.~Grebel, R.~M.~Hornreich, and S.~Shtrikman, \emph{Landau theory of cholesteric blue phases}, Physical Review A \textbf{28} (1983), 1114--1138. \href{https://doi.org/10.1103/PhysRevA.28.1114}{doi:10.1103/PhysRevA.28.1114}.
+
+\bibitem{GrebelHornreichShtrikman1984} H.~Grebel, R.~M.~Hornreich, and S.~Shtrikman, \emph{Landau theory of cholesteric blue phases: The role of higher harmonics}, Physical Review A \textbf{30} (1984), 3264--3278. \href{https://doi.org/10.1103/PhysRevA.30.3264}{doi:10.1103/PhysRevA.30.3264}.
+
+\bibitem{DupuisMarenduzzoYeomans2005} A.~Dupuis, D.~Marenduzzo, and J.~M.~Yeomans, \emph{Numerical calculations of the phase diagram of cubic blue phases in cholesteric liquid crystals}, Physical Review E \textbf{71} (2005), 011703. \href{https://doi.org/10.1103/PhysRevE.71.011703}{doi:10.1103/PhysRevE.71.011703}.
+
+\bibitem{MeiboomSammonBrinkman1983} S.~Meiboom, M.~Sammon, and W.~F.~Brinkman, \emph{Lattice of disclinations: The structure of the blue phases of cholesteric liquid crystals}, Physical Review A \textbf{27} (1983), 438--454. \href{https://doi.org/10.1103/PhysRevA.27.438}{doi:10.1103/PhysRevA.27.438}.
+
+\bibitem{MajumdarZarnescu2010} Apala~Majumdar and Arghir~Zarnescu, \emph{{Landau--de Gennes} theory of nematic liquid crystals: the {Oseen--Frank} limit and beyond}, Archive for Rational Mechanics and Analysis \textbf{196} (2010), 227--280. \href{https://doi.org/10.1007/s00205-009-0249-2}{doi:10.1007/s00205-009-0249-2}.
+
+\end{thebibliography}
+
+\end{document}

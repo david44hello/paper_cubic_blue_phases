@@ -1,0 +1,25 @@
+# Cubic Blue Phases Beat Every One-Dimensional Pattern in Strongly Chiral Liquid Crystals at Certain Temperatures
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/DCWFH.CJHKV  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25667705  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25667704
+
+## Abstract
+
+When a strongly chiral liquid crystal is cooled from the isotropic liquid, its molecules can order in a one-dimensional helix, the cholesteric state, or in a three-dimensional cubic crystal of orientations, a blue phase. In the Landau-de Gennes theory the two have been compared since the 1980s by computing with finitely many Fourier modes, or numerically. We prove such a comparison without any truncation of the one-dimensional states. For all elastic constants for which the gradient energy is coercive, we give explicit open regions of chirality and temperature in which a cubic blue phase has strictly lower energy than the isotropic liquid and than every one-dimensional periodic state, whatever its period, its Fourier harmonics and its biaxiality. We do this for two cubic structures: O⁸ (space group I4₁32), the symmetry of blue phase I, and O⁵ (space group I432). Above a chirality threshold, which is explicit and depends on the elastic constants, the regions contain explicit intervals of the reduced temperature that are the same for all elastic constants. We add two bounds to the known decomposition of the gradient energy into helicity modes. One is a sharp inequality for the cubic term of the energy, which limits how much this term can lower the energy of a one-dimensional state. The other is a lower bound for the energy of all periodic states in three dimensions, and it also gives a temperature above which the isotropic liquid is the only minimizer. We do not decide which three-dimensional structure has the least energy.
+
+## Contents
+
+- `paper/cubic_blue_phases_beat_one_dimensional_states_v1.pdf`: the paper (v1, 10 pages).
+- `paper/cubic_blue_phases_beat_one_dimensional_states_v1.tex`: its LaTeX source.
+- `paper/fig1_blue_phases.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
