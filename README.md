@@ -20,6 +20,7 @@ When a strongly chiral liquid crystal is cooled from the isotropic liquid, its m
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
